@@ -14,23 +14,13 @@ const STUDIO_HORIZON = new THREE.Color('#D6D5D3');
 const FLOOR = '#DAD9D7';
 const NIGHT_BACKDROP = new THREE.Color('#2a2c30');
 
-// Per-asset material fixes so the live model matches its studio render.
-// 01_container_20ft ships a rust-red diffuse texture (from the original KB3D source) that the
-// Blender render does not use; drop it and keep the neutral base color + normal map.
-const MATERIAL_FIXES = {
-  '01_container_20ft': {
-    Container_Body_Neutral: (m) => {
-      m.map = null;
-      m.needsUpdate = true;
-    },
-  },
-};
-
-// Spin hooks from the handoff: which parts rotate, around which axis, and how fast (rad/s).
+// Spin hooks: each rebuilt .glb exports an empty pivot node ('rotor', 'turbine_head') sitting on
+// the spin axis. GLTFLoader strips dots from names, so Blender's 'rotor.001' arrives as 'rotor001'.
 const SPIN_HOOKS = {
-  '23_hvac_rooftop_pkg': { match: /^rotor$/i, axis: 'y', speed: 6 },
-  '24_exhaust_fan_wall': { match: /^(rotor|ImpellerBlade_\d+|Rotor_.*)$/i, axis: 'z', speed: 8 },
-  '07_turbine_vent_12in': { match: /^Turbine_(FinHi|FinLo|TopCap|TopRim|Finial|InnerDark)/, axis: 'y', speed: 1.2 },
+  '23_hvac_rooftop_pkg': { match: /^rotor\d*$/, axis: 'y', speed: 6 },
+  '24_exhaust_fan_wall': { match: /^rotor\d*$/, axis: 'z', speed: 8 },
+  '21_minisplit_outdoor': { match: /^rotor\d*$/, axis: 'z', speed: 7 },
+  '07_turbine_vent_12in': { match: /^turbine_head\d*$/, axis: 'y', speed: 1.2 },
 };
 const LED_HOOK = { id: '25_exterior_led_wallpack', material: 'PBR_LED_Lens', day: 0, night: 2.4 };
 
@@ -118,16 +108,7 @@ export class StudioViewer {
 
   load(assetId, url) {
     if (!this.cache.has(assetId)) {
-      const p = this.loader.loadAsync(url).then((gltf) => {
-        const fixes = MATERIAL_FIXES[assetId];
-        if (fixes) {
-          gltf.scene.traverse((o) => {
-            if (!o.isMesh) return;
-            (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => fixes[m.name]?.(m));
-          });
-        }
-        return gltf.scene;
-      });
+      const p = this.loader.loadAsync(url).then((gltf) => gltf.scene);
       p.catch(() => this.cache.delete(assetId));
       this.cache.set(assetId, p);
     }
@@ -168,23 +149,9 @@ export class StudioViewer {
     this.ledMaterials = [];
     const hook = SPIN_HOOKS[assetId];
     if (hook) {
-      const named = model.getObjectByName('rotor');
-      if (named && hook.match.test('rotor')) {
-        this.spinners.push({ obj: named, axis: hook.axis, speed: hook.speed });
-      } else {
-        // No dedicated rotor node: gather the moving parts under a pivot at the parent's origin.
-        const parts = [];
-        model.traverse((o) => {
-          if (o !== model && hook.match.test(o.name) && !parts.some((p) => isAncestor(p, o))) parts.push(o);
-        });
-        if (parts.length) {
-          const parent = parts[0].parent;
-          const pivot = new THREE.Group();
-          parent.add(pivot);
-          parts.forEach((p) => pivot.attach(p));
-          this.spinners.push({ obj: pivot, axis: hook.axis, speed: hook.speed });
-        }
-      }
+      model.traverse((o) => {
+        if (hook.match.test(o.name)) this.spinners.push({ obj: o, axis: hook.axis, speed: hook.speed });
+      });
     }
     if (assetId === LED_HOOK.id) {
       // Clone the lens material so the day/night toggle never leaks into the cached source scene.
@@ -283,11 +250,6 @@ export class StudioViewer {
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
   }
-}
-
-function isAncestor(a, b) {
-  for (let p = b.parent; p; p = p.parent) if (p === a) return true;
-  return false;
 }
 
 function studioGradientTexture() {

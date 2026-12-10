@@ -1,5 +1,5 @@
 import catalog from './catalog_full.json';
-import { GROUPS, modelUrl, renderUrl } from './inventory.js';
+import { GROUPS, HEADER, modelUrl, renderUrl } from './inventory.js';
 
 const byId = new Map(catalog.fixed_assets.map((a) => [a.id, a]));
 const fmt = new Intl.NumberFormat('en-US');
@@ -7,7 +7,7 @@ const fmt = new Intl.NumberFormat('en-US');
 function fileLine(item) {
   const a = byId.get(item.id);
   if (!a) return `${item.id}.glb`;
-  return `${item.id}.glb · ${fmt.format(a.faces)} faces · ${Math.round(a.glb_kb)} KB`;
+  return `${item.id}.glb · ${fmt.format(a.faces)} faces · ${a.glb_kb.toFixed(1)} KB`;
 }
 
 function el(tag, attrs = {}, children = []) {
@@ -27,7 +27,7 @@ function card(item) {
   return el('button', { type: 'button', class: 'card', 'data-id': item.id, 'aria-label': `Open ${title}` }, [
     el('div', { class: 'card-top' }, [
       el('span', { class: 'card-title', text: title }),
-      el('span', { class: `pill ${procedural ? 'pill--light' : 'pill--dark'}`, text: procedural ? 'PROCEDURAL' : 'READY · .GLB' }),
+      el('span', { class: `pill ${procedural ? 'pill--blue' : 'pill--dark'}`, text: procedural ? 'PROCEDURAL' : 'READY · .GLB' }),
     ]),
     el('div', { class: 'card-media' }, [
       el('img', { src: renderUrl(item.id, procedural), alt: title, loading: 'lazy', width: '1200', height: '900' }),
@@ -39,6 +39,10 @@ function card(item) {
       el('span', { class: 'm3', text: item.detail }),
     ]),
   ]);
+}
+
+for (const [key, text] of Object.entries({ title: HEADER.title, pill: HEADER.pill, sub: HEADER.sub, note: HEADER.note })) {
+  document.getElementById(`header-${key}`).textContent = text;
 }
 
 const items = new Map();
@@ -71,7 +75,7 @@ async function open(id) {
   if (!item) return;
   const procedural = item.kind === 'procedural';
   document.getElementById('viewer-title').textContent = `${item.num} · ${item.title}`;
-  document.getElementById('viewer-meta').textContent = `${item.subtitle.replace(/\s+·\s+/g, ' · ')} — ${procedural ? item.file : fileLine(item)}`;
+  document.getElementById('viewer-meta').textContent = `${item.subtitle} — ${procedural ? item.file : fileLine(item)}`;
 
   stage.hidden = procedural;
   image.hidden = !procedural;

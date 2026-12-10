@@ -1,149 +1,41 @@
 {
-  "architecture": "Hybrid 3D (28 Fixed Modular Draco .glb Assets + 6 Procedural Three.js Systems)",
-  "fixed_glb_count": 28,
-  "procedural_systems_count": 6,
-  "total_visualized_elements": 34,
-  "total_fixed_glb_kb": 2590.3,
+  "architecture": "Hybrid 3D (31 Fixed Modular Draco .glb Assets + 7 Procedural Three.js Systems)",
+  "fixed_glb_count": 31,
+  "procedural_systems_count": 7,
+  "total_visualized_elements": 38,
+  "total_fixed_glb_kb": 510.2,
   "fixed_assets": [
     {
       "id": "01_container_20ft",
-      "title": "20ft ISO Container Shell",
-      "status": "UPGRADED",
-      "pivot": "Floor center (0, 0, 0)",
-      "verts": 7308,
-      "faces": 6524,
-      "glb_kb": 941.1,
+      "title": "01 \u00b7 20ft ISO Container Shell",
+      "category": "Base Shells",
+      "replaces": "Replaces Dec 4 #01 & #02",
+      "desc": "6 semantic walls + floor \u00b7 Cut View & RAL ready",
+      "pivot": "Floor",
+      "verts": 3532,
+      "faces": 3374,
+      "glb_kb": 27.3,
       "dims_m": [
-        6.0,
-        2.4,
-        2.6
+        6.11,
+        2.45,
+        2.59
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/01_container_20ft.glb",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/01_container_20ft.png"
     },
     {
-      "id": "02_ac_unit_commercial",
-      "title": "Commercial HVAC Unit (KB3D)",
-      "status": "REUSED",
-      "pivot": "Base center (0, 0, 0)",
-      "verts": 1899,
-      "faces": 1273,
-      "glb_kb": 703.2,
-      "dims_m": [
-        1.15,
-        0.68,
-        0.57
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/02_ac_unit_commercial.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/02_ac_unit_commercial.png"
-    },
-    {
-      "id": "03_personnel_door_36in",
-      "title": "36\" Commercial Steel Door",
-      "status": "NEW BLENDER PBR",
-      "pivot": "Wall plane / sill center (0, 0, 0)",
-      "verts": 716,
-      "faces": 590,
-      "glb_kb": 26.4,
-      "dims_m": [
-        1.01,
-        0.21,
-        2.12
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/03_personnel_door_36in.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/03_personnel_door_36in.png"
-    },
-    {
-      "id": "04_window_industrial_36x48",
-      "title": "36\"x48\" Dual-Pane Industrial Window",
-      "status": "NEW BLENDER PBR",
-      "pivot": "Wall plane / center (0, 0, 0)",
-      "verts": 536,
-      "faces": 498,
-      "glb_kb": 19.5,
-      "dims_m": [
-        1.01,
-        0.19,
-        1.28
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/04_window_industrial_36x48.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/04_window_industrial_36x48.png"
-    },
-    {
-      "id": "05_rollup_door_8ft",
-      "title": "8ft Corrugated Roll-Up Door",
-      "status": "NEW BLENDER PBR",
-      "pivot": "Wall plane / sill center (0, 0, 0)",
-      "verts": 1544,
-      "faces": 1446,
-      "glb_kb": 47.3,
-      "dims_m": [
-        2.5,
-        0.28,
-        2.18
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/05_rollup_door_8ft.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/05_rollup_door_8ft.png"
-    },
-    {
-      "id": "06_louver_vent_14in",
-      "title": "14\"x14\" Galvanized Louver Vent",
-      "status": "NEW BLENDER PBR",
-      "pivot": "Wall plane / center (0, 0, 0)",
-      "verts": 456,
-      "faces": 400,
-      "glb_kb": 20.9,
-      "dims_m": [
-        0.38,
-        0.08,
-        0.38
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/06_louver_vent_14in.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/06_louver_vent_14in.png"
-    },
-    {
-      "id": "07_turbine_vent_12in",
-      "title": "12\" Roof Turbine Vent",
-      "status": "NEW BLENDER PBR",
-      "pivot": "Roof base center (0, 0, 0)",
-      "verts": 1956,
-      "faces": 1684,
-      "glb_kb": 69.1,
-      "dims_m": [
-        0.46,
-        0.46,
-        0.44
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/07_turbine_vent_12in.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/07_turbine_vent_12in.png"
-    },
-    {
-      "id": "08_security_lockbox",
-      "title": "Heavy Steel Cargo Lockbox",
-      "status": "NEW BLENDER PBR",
-      "pivot": "Door plane / center (0, 0, 0)",
-      "verts": 408,
-      "faces": 328,
-      "glb_kb": 15.3,
-      "dims_m": [
-        0.26,
-        0.14,
-        0.26
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/08_security_lockbox.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/08_security_lockbox.png"
-    },
-    {
       "id": "09_container_10ft",
-      "title": "09 \u00b7 10ft Container Shell",
-      "group": "FIXED_P0",
+      "title": "02 \u00b7 10ft ISO Container Shell",
+      "category": "Base Shells",
+      "replaces": "Dedicated 10ft ISO",
+      "desc": "6 semantic walls \u00b7 true corrugation pitch",
       "pivot": "Floor",
-      "verts": 2688,
-      "faces": 2492,
-      "glb_kb": 78.6,
+      "verts": 2552,
+      "faces": 2394,
+      "glb_kb": 23.0,
       "dims_m": [
-        3.08,
-        2.46,
+        3.04,
+        2.45,
         2.59
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/09_container_10ft.glb",
@@ -151,15 +43,17 @@
     },
     {
       "id": "10_container_40ft",
-      "title": "10 \u00b7 40ft Container Shell",
-      "group": "FIXED_P0",
+      "title": "03 \u00b7 40ft ISO Container Shell",
+      "category": "Base Shells",
+      "replaces": "Dedicated 40ft ISO",
+      "desc": "6 semantic walls \u00b7 full 40ft span",
       "pivot": "Floor",
-      "verts": 5596,
-      "faces": 5408,
-      "glb_kb": 86.9,
+      "verts": 5480,
+      "faces": 5330,
+      "glb_kb": 34.0,
       "dims_m": [
-        12.22,
-        2.45,
+        12.24,
+        2.44,
         2.59
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/10_container_40ft.glb",
@@ -167,14 +61,16 @@
     },
     {
       "id": "11_container_40ft_hc",
-      "title": "11 \u00b7 40ft High Cube Shell (9'6\")",
-      "group": "FIXED_P0",
+      "title": "04 \u00b7 40ft High Cube Shell (9'6\")",
+      "category": "Base Shells",
+      "replaces": "9'6\" High Cube ISO",
+      "desc": "6 semantic walls \u00b7 authentic HC stripes",
       "pivot": "Floor",
-      "verts": 5868,
-      "faces": 5612,
-      "glb_kb": 115.8,
+      "verts": 5608,
+      "faces": 5426,
+      "glb_kb": 36.5,
       "dims_m": [
-        12.22,
+        12.24,
         2.45,
         2.9
       ],
@@ -182,61 +78,87 @@
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/11_container_40ft_hc.png"
     },
     {
-      "id": "12_electrical_panel_kit",
-      "title": "12 \u00b7 Breaker Panel + Outlets",
-      "group": "FIXED_P0",
-      "pivot": "Wall",
-      "verts": 1140,
-      "faces": 992,
-      "glb_kb": 55.0,
+      "id": "03_personnel_door_36in",
+      "title": "05 \u00b7 36\" Personnel Door",
+      "category": "Doors",
+      "replaces": "Replaces Dec 4 #03",
+      "desc": "Flush steel \u00b7 double-sided + interior door closer",
+      "pivot": "Wall plane / sill center (0, 0, 0)",
+      "verts": 1496,
+      "faces": 1144,
+      "glb_kb": 19.7,
       "dims_m": [
-        0.86,
-        0.17,
-        0.55
+        1.0,
+        0.21,
+        2.11
       ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/12_electrical_panel_kit.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/12_electrical_panel_kit.png"
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/03_personnel_door_36in.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/03_personnel_door_36in.png"
     },
     {
-      "id": "13_led_strip_4ft",
-      "title": "13 \u00b7 4ft LED Ceiling Strip",
-      "group": "FIXED_P0",
-      "pivot": "Ceiling",
-      "verts": 432,
-      "faces": 388,
-      "glb_kb": 15.9,
+      "id": "29_double_personnel_door",
+      "title": "06 \u00b7 60\" Double Personnel Door",
+      "category": "Doors",
+      "replaces": "Replaces Dec 4 #05",
+      "desc": "Twin flush steel leaves \u00b7 double-sided + closers",
+      "pivot": "Wall",
+      "verts": 1280,
+      "faces": 982,
+      "glb_kb": 19.9,
       "dims_m": [
-        1.32,
-        0.14,
-        0.09
+        1.66,
+        0.21,
+        2.11
       ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/13_led_strip_4ft.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/13_led_strip_4ft.png"
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/29_double_personnel_door.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/29_double_personnel_door.png"
+    },
+    {
+      "id": "05_rollup_door_8ft",
+      "title": "07 \u00b7 8ft Corrugated Roll-Up",
+      "category": "Doors",
+      "replaces": "Replaces Dec 4 #04 & #06",
+      "desc": "Double-sided \u00b7 interior barrel drum & slide locks",
+      "pivot": "Wall",
+      "verts": 2480,
+      "faces": 2234,
+      "glb_kb": 21.6,
+      "dims_m": [
+        2.5,
+        0.43,
+        2.18
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/05_rollup_door_8ft.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/05_rollup_door_8ft.png"
     },
     {
       "id": "14_sliding_door_steel",
-      "title": "14 \u00b7 Steel Sliding Door",
-      "group": "FIXED_P1",
+      "title": "08 \u00b7 Steel Sliding Door",
+      "category": "Doors",
+      "replaces": "CA Catalog Subtype",
+      "desc": "Double-sided \u00b7 overhead track + interior pull",
       "pivot": "Wall",
-      "verts": 948,
-      "faces": 822,
-      "glb_kb": 29.6,
+      "verts": 1160,
+      "faces": 1024,
+      "glb_kb": 14.1,
       "dims_m": [
-        2.51,
+        2.48,
         0.27,
-        2.32
+        2.29
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/14_sliding_door_steel.glb",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/14_sliding_door_steel.png"
     },
     {
       "id": "15_corrugated_double_door",
-      "title": "15 \u00b7 Corrugated Double Door",
-      "group": "FIXED_P1",
+      "title": "09 \u00b7 Corrugated Double Cargo",
+      "category": "Doors",
+      "replaces": "CA Cargo Access",
+      "desc": "Twin corrugated leaves \u00b7 galvanized cam rods",
       "pivot": "Wall",
-      "verts": 1040,
-      "faces": 910,
-      "glb_kb": 32.8,
+      "verts": 3056,
+      "faces": 1956,
+      "glb_kb": 10.3,
       "dims_m": [
         2.33,
         0.18,
@@ -246,77 +168,51 @@
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/15_corrugated_double_door.png"
     },
     {
-      "id": "16_bard_hvac_wall",
-      "title": "16 \u00b7 Bard Wall-Mount HVAC",
-      "group": "FIXED_P1",
-      "pivot": "Wall",
-      "verts": 728,
-      "faces": 582,
-      "glb_kb": 54.4,
+      "id": "04_window_industrial_36x48",
+      "title": "10 \u00b7 48\"x36\" Sliding Window",
+      "category": "Windows",
+      "replaces": "Replaces Dec 4 #07 & #32",
+      "desc": "See-through dual-pane \u00b7 interior cam lock & track",
+      "pivot": "Wall plane / center (0, 0, 0)",
+      "verts": 880,
+      "faces": 804,
+      "glb_kb": 15.0,
       "dims_m": [
-        1.09,
-        0.59,
-        1.88
+        1.26,
+        0.21,
+        0.97
       ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/16_bard_hvac_wall.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/16_bard_hvac_wall.png"
-    },
-    {
-      "id": "17_roof_skylight_panel",
-      "title": "17 \u00b7 Roof Skylight Panel",
-      "group": "FIXED_P1",
-      "pivot": "Roof",
-      "verts": 472,
-      "faces": 412,
-      "glb_kb": 20.6,
-      "dims_m": [
-        1.38,
-        1.16,
-        0.18
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/17_roof_skylight_panel.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/17_roof_skylight_panel.png"
-    },
-    {
-      "id": "18_wall_shelving_rack",
-      "title": "18 \u00b7 Heavy-Duty Wall Shelving",
-      "group": "FIXED_P1",
-      "pivot": "Wall",
-      "verts": 1272,
-      "faces": 1188,
-      "glb_kb": 40.5,
-      "dims_m": [
-        1.82,
-        0.57,
-        1.95
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/18_wall_shelving_rack.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/18_wall_shelving_rack.png"
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/04_window_industrial_36x48.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/04_window_industrial_36x48.png"
     },
     {
       "id": "19_window_awning",
-      "title": "19 \u00b7 Awning Window",
-      "group": "PARITY_A",
+      "title": "11 \u00b7 Awning Window",
+      "category": "Windows",
+      "replaces": "Replaces Dec 4 #08",
+      "desc": "See-through top-hinged sash + interior crank",
       "pivot": "Wall",
-      "verts": 392,
-      "faces": 360,
-      "glb_kb": 16.0,
+      "verts": 692,
+      "faces": 634,
+      "glb_kb": 10.9,
       "dims_m": [
-        1.01,
-        0.5,
-        1.16
+        1.06,
+        0.51,
+        1.11
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/19_window_awning.glb",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/19_window_awning.png"
     },
     {
       "id": "20_window_fixed",
-      "title": "20 \u00b7 Fixed Picture Window",
-      "group": "PARITY_A",
+      "title": "12 \u00b7 Fixed Picture Window",
+      "category": "Windows",
+      "replaces": "Replaces Dec 4 #09",
+      "desc": "See-through industrial dual-pane + security frame",
       "pivot": "Wall",
-      "verts": 264,
-      "faces": 240,
-      "glb_kb": 12.0,
+      "verts": 960,
+      "faces": 480,
+      "glb_kb": 5.9,
       "dims_m": [
         1.01,
         0.19,
@@ -326,29 +222,69 @@
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/20_window_fixed.png"
     },
     {
-      "id": "21_minisplit_outdoor",
-      "title": "21 \u00b7 Mini-Split Outdoor Unit",
-      "group": "PARITY_A",
+      "id": "02_ac_unit_commercial",
+      "title": "13 \u00b7 Commercial Window AC",
+      "category": "HVAC",
+      "replaces": "Replaces Dec 4 #12 & #31",
+      "desc": "Double-sided sleeve \u00b7 interior digital thermostat",
       "pivot": "Wall",
-      "verts": 620,
-      "faces": 480,
-      "glb_kb": 30.2,
+      "verts": 744,
+      "faces": 624,
+      "glb_kb": 12.6,
       "dims_m": [
-        0.95,
-        0.39,
-        0.94
+        0.79,
+        0.71,
+        0.72
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/02_ac_unit_commercial.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/02_ac_unit_commercial.png"
+    },
+    {
+      "id": "16_bard_hvac_wall",
+      "title": "14 \u00b7 Bard Wall-Mount HVAC",
+      "category": "HVAC",
+      "replaces": "CA Office Catalog",
+      "desc": "Vertical 40ft commercial wall-mount unit",
+      "pivot": "Wall",
+      "verts": 2136,
+      "faces": 1212,
+      "glb_kb": 10.5,
+      "dims_m": [
+        1.09,
+        0.59,
+        1.88
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/16_bard_hvac_wall.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/16_bard_hvac_wall.png"
+    },
+    {
+      "id": "21_minisplit_outdoor",
+      "title": "15 \u00b7 Mini-Split Outdoor Unit",
+      "category": "HVAC",
+      "replaces": "Replaces Dec 4 #10",
+      "desc": "Hollow fan cowling + OSHA guard + live rotor",
+      "pivot": "Wall",
+      "verts": 1688,
+      "faces": 1532,
+      "glb_kb": 19.0,
+      "dims_m": [
+        0.94,
+        0.4,
+        0.81
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/21_minisplit_outdoor.glb",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/21_minisplit_outdoor.png"
     },
     {
       "id": "22_minisplit_indoor",
-      "title": "22 \u00b7 Mini-Split Indoor Head",
-      "group": "PARITY_A",
+      "title": "16 \u00b7 Mini-Split Indoor Head",
+      "category": "HVAC",
+      "replaces": "Replaces Dec 4 #11",
+      "desc": "High-wall interior air handler with louver vane",
       "pivot": "Wall",
-      "verts": 136,
-      "faces": 120,
-      "glb_kb": 8.8,
+      "verts": 486,
+      "faces": 240,
+      "glb_kb": 6.8,
       "dims_m": [
         0.94,
         0.26,
@@ -359,8 +295,10 @@
     },
     {
       "id": "23_hvac_rooftop_pkg",
-      "title": "23 \u00b7 Rooftop Package Unit",
-      "group": "PARITY_A",
+      "title": "17 \u00b7 Rooftop Package Unit",
+      "category": "HVAC",
+      "replaces": "Replaces Dec 4 #13",
+      "desc": "Commercial RTU curb \u00b7 OSHA guard + Z-spin rotor",
       "pivot": "Roof",
       "verts": 2920,
       "faces": 2658,
@@ -374,25 +312,155 @@
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/23_hvac_rooftop_pkg.png"
     },
     {
-      "id": "24_exhaust_fan_wall",
-      "title": "24 \u00b7 Exhaust Fan (Animated)",
-      "group": "PARITY_B",
+      "id": "06_louver_vent_14in",
+      "title": "18 \u00b7 14\" Louvered Vent",
+      "category": "Ventilation & Roof",
+      "replaces": "Replaces Dec 4 #14",
+      "desc": "Open double-sided louvers + interior insect mesh",
       "pivot": "Wall",
-      "verts": 2492,
-      "faces": 2304,
-      "glb_kb": 44.1,
+      "verts": 648,
+      "faces": 550,
+      "glb_kb": 7.4,
+      "dims_m": [
+        0.39,
+        0.12,
+        0.4
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/06_louver_vent_14in.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/06_louver_vent_14in.png"
+    },
+    {
+      "id": "07_turbine_vent_12in",
+      "title": "19 \u00b7 12\" Roof Turbine Vent",
+      "category": "Ventilation & Roof",
+      "replaces": "Replaces Dec 4 #15",
+      "desc": "Roof rotary exhaust + spinning turbine_head",
+      "pivot": "Roof base center (0, 0, 0)",
+      "verts": 6752,
+      "faces": 3676,
+      "glb_kb": 36.8,
+      "dims_m": [
+        0.46,
+        0.46,
+        0.45
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/07_turbine_vent_12in.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/07_turbine_vent_12in.png"
+    },
+    {
+      "id": "24_exhaust_fan_wall",
+      "title": "20 \u00b7 Exhaust Fan (Animated)",
+      "category": "Ventilation & Roof",
+      "replaces": "Replaces Dec 4 #16",
+      "desc": "Open back collar + OSHA cage + Y-spin rotor",
+      "pivot": "Wall",
+      "verts": 1508,
+      "faces": 1412,
+      "glb_kb": 14.3,
       "dims_m": [
         0.42,
-        0.12,
+        0.15,
         0.42
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/24_exhaust_fan_wall.glb",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/24_exhaust_fan_wall.png"
     },
     {
+      "id": "17_roof_skylight_panel",
+      "title": "21 \u00b7 Roof Skylight Panel",
+      "category": "Ventilation & Roof",
+      "replaces": "Replaces Dec 4 #17",
+      "desc": "Hollow open light well + frosted polycarb dome",
+      "pivot": "Roof",
+      "verts": 592,
+      "faces": 520,
+      "glb_kb": 9.2,
+      "dims_m": [
+        1.42,
+        1.2,
+        0.18
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/17_roof_skylight_panel.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/17_roof_skylight_panel.png"
+    },
+    {
+      "id": "12_breaker_panel_100a",
+      "title": "22 \u00b7 100A Breaker Panel",
+      "category": "Electrical",
+      "replaces": "Replaces Dec 4 #22",
+      "desc": "Standalone NEMA 1 load center \u00b7 main + 10 circuits",
+      "pivot": "Wall",
+      "verts": 740,
+      "faces": 626,
+      "glb_kb": 11.6,
+      "dims_m": [
+        0.38,
+        0.14,
+        0.57
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/12_breaker_panel_100a.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/12_breaker_panel_100a.png"
+    },
+    {
+      "id": "30_duplex_outlet_gfci",
+      "title": "23 \u00b7 Duplex GFCI Outlet",
+      "category": "Electrical",
+      "replaces": "Replaces Dec 4 #20",
+      "desc": "Standalone handy box \u00b7 NEMA 5-15R GFCI + LED",
+      "pivot": "Wall",
+      "verts": 288,
+      "faces": 212,
+      "glb_kb": 9.7,
+      "dims_m": [
+        0.09,
+        0.07,
+        0.16
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/30_duplex_outlet_gfci.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/30_duplex_outlet_gfci.png"
+    },
+    {
+      "id": "31_light_switch_wall",
+      "title": "24 \u00b7 Wall Light Switch",
+      "category": "Electrical",
+      "replaces": "Replaces Dec 4 #21",
+      "desc": "Standalone handy box \u00b7 commercial rocker switch",
+      "pivot": "Wall",
+      "verts": 212,
+      "faces": 170,
+      "glb_kb": 6.3,
+      "dims_m": [
+        0.09,
+        0.08,
+        0.16
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/31_light_switch_wall.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/31_light_switch_wall.png"
+    },
+    {
+      "id": "13_led_strip_4ft",
+      "title": "25 \u00b7 4ft LED Ceiling Strip",
+      "category": "Electrical",
+      "replaces": "Replaces Dec 4 #19",
+      "desc": "Vapor-tight ceiling LED luminaire",
+      "pivot": "Ceiling",
+      "verts": 1488,
+      "faces": 808,
+      "glb_kb": 6.8,
+      "dims_m": [
+        1.32,
+        0.14,
+        0.09
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/13_led_strip_4ft.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/13_led_strip_4ft.png"
+    },
+    {
       "id": "25_exterior_led_wallpack",
-      "title": "25 \u00b7 Exterior LED Wall-Pack Light",
-      "group": "PARITY_B",
+      "title": "26 \u00b7 Exterior LED Wall-Pack",
+      "category": "Electrical",
+      "replaces": "Replaces Dec 4 #25",
+      "desc": "IP65 closed die-cast \u00b7 21 cm H (clears doors)",
       "pivot": "Wall",
       "verts": 1084,
       "faces": 925,
@@ -406,41 +474,11 @@
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/25_exterior_led_wallpack.png"
     },
     {
-      "id": "26_security_grille",
-      "title": "26 \u00b7 Window Security Grille",
-      "group": "PARITY_B",
-      "pivot": "Wall",
-      "verts": 656,
-      "faces": 602,
-      "glb_kb": 22.8,
-      "dims_m": [
-        1.12,
-        0.09,
-        1.24
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/26_security_grille.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/26_security_grille.png"
-    },
-    {
-      "id": "27_alarm_motion_kit",
-      "title": "27 \u00b7 Alarm & Motion Sensor",
-      "group": "PARITY_B",
-      "pivot": "Wall",
-      "verts": 372,
-      "faces": 326,
-      "glb_kb": 17.6,
-      "dims_m": [
-        0.52,
-        0.22,
-        0.26
-      ],
-      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/27_alarm_motion_kit.glb",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/27_alarm_motion_kit.png"
-    },
-    {
       "id": "28_exterior_jbox_inlet",
-      "title": "28 \u00b7 Exterior Weatherproof J-Box",
-      "group": "PARITY_B",
+      "title": "27 \u00b7 Exterior Weatherproof J-Box",
+      "category": "Electrical",
+      "replaces": "Replaces Dec 4 #24",
+      "desc": "NEMA 3R cast enclosure \u00b7 gasket & flip-hatch",
       "pivot": "Wall",
       "verts": 1240,
       "faces": 918,
@@ -452,38 +490,136 @@
       ],
       "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/28_exterior_jbox_inlet.glb",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/28_exterior_jbox_inlet.png"
+    },
+    {
+      "id": "18_wall_shelving_rack",
+      "title": "28 \u00b7 Heavy-Duty Wall Shelving",
+      "category": "Interior & Security",
+      "replaces": "CA Mod Sheet Catalog",
+      "desc": "3-tier D-ring steel container shelving rack",
+      "pivot": "Wall",
+      "verts": 4780,
+      "faces": 2376,
+      "glb_kb": 13.6,
+      "dims_m": [
+        1.82,
+        0.57,
+        1.95
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/18_wall_shelving_rack.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/18_wall_shelving_rack.png"
+    },
+    {
+      "id": "08_security_lockbox",
+      "title": "29 \u00b7 Cargo Lockbox + Padlock",
+      "category": "Interior & Security",
+      "replaces": "Replaces Dec 4 #26 & #27",
+      "desc": "Welded steel shroud + brass padlock",
+      "pivot": "Door plane / center (0, 0, 0)",
+      "verts": 1112,
+      "faces": 760,
+      "glb_kb": 6.1,
+      "dims_m": [
+        0.26,
+        0.14,
+        0.26
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/08_security_lockbox.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/08_security_lockbox.png"
+    },
+    {
+      "id": "26_security_grille",
+      "title": "30 \u00b7 Window Security Grille",
+      "category": "Interior & Security",
+      "replaces": "Replaces Dec 4 #28",
+      "desc": "Welded steel burglar bars + standoff brackets",
+      "pivot": "Wall",
+      "verts": 2328,
+      "faces": 1220,
+      "glb_kb": 7.2,
+      "dims_m": [
+        1.12,
+        0.09,
+        1.24
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/26_security_grille.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/26_security_grille.png"
+    },
+    {
+      "id": "27_alarm_motion_kit",
+      "title": "31 \u00b7 Alarm & Motion Sensor",
+      "category": "Interior & Security",
+      "replaces": "Replaces Dec 4 #29 & #30",
+      "desc": "Ruby strobe siren + curved Fresnel PIR + EMT",
+      "pivot": "Wall",
+      "verts": 2151,
+      "faces": 1934,
+      "glb_kb": 28.2,
+      "dims_m": [
+        0.43,
+        0.2,
+        0.26
+      ],
+      "glb_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/glb/27_alarm_motion_kit.glb",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/27_alarm_motion_kit.png"
     }
   ],
   "procedural_systems": [
     {
       "id": "P01_wall_cutout_shader",
-      "title": "01 \u00b7 Live Wall Cutout Shader",
+      "title": "P01 \u00b7 Live Wall Cutout Shader",
+      "tag": "Shader \u00b7 MAXHOLES = 24",
+      "meta": "GLSL fragment cutout \u00b7 0 .glb",
+      "desc": "Perforates corrugated steel & FRP live behind openings",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P01_wall_cutout_shader.png"
     },
     {
       "id": "P02_dynamic_paint_system",
-      "title": "02 \u00b7 Dynamic Exterior & Interior Paint",
+      "title": "P02 \u00b7 Dynamic Paint System",
+      "tag": "Material \u00b7 Shared Metal PBR",
+      "meta": "Dynamic RAL color \u00b7 0 extra textures",
+      "desc": "Applies any exterior/interior paint color live",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P02_dynamic_paint_system.png"
     },
     {
       "id": "P03_snap_clearance_guardrails",
-      "title": "03 \u00b7 Spatial Snap & Clearance Guardrails",
+      "title": "P03 \u00b7 Snap & Clearances",
+      "tag": "Layout Math \u00b7 8\" Min Spacing",
+      "meta": "Deterministic bounds \u00b7 0 .glb",
+      "desc": "Silent snapping + corner-post exclusion guardrails",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P03_snap_clearance_guardrails.png"
     },
     {
       "id": "P04_parametric_flooring",
-      "title": "04 \u00b7 Parametric Interior Flooring",
+      "title": "P04 \u00b7 Parametric Flooring",
+      "tag": "Interior \u00b7 Replaces Dec 4 #18",
+      "meta": "Tileable PBR plane \u00b7 10'/20'/40'",
+      "desc": "Oak Vinyl, Gray Epoxy, Plywood & Diamond Plate",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P04_parametric_flooring.png"
     },
     {
       "id": "P05_parametric_insulation_r13",
-      "title": "05 \u00b7 Parametric Wall Insulation (R-13)",
+      "title": "P05 \u00b7 Parametric R-13 Wall",
+      "tag": "Interior \u00b7 Thermal Lining",
+      "meta": "Auto-fit wall lining \u00b7 0 .glb",
+      "desc": "Studs + R-13 batt + white FRP wrapping openings",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P05_parametric_insulation_r13.png"
     },
     {
       "id": "P06_cut_view_interior_slice",
-      "title": "06 \u00b7 Cut View / Interior Slice Toggle",
+      "title": "P06 \u00b7 Cut View Interior Slice",
+      "tag": "Viewport \u00b7 Wall/Roof Toggle",
+      "meta": "Live mesh visibility \u00b7 0 extra models",
+      "desc": "Slices open front wall + roof to inspect interior",
       "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P06_cut_view_interior_slice.png"
+    },
+    {
+      "id": "P07_emt_conduit_system",
+      "title": "P07 \u00b7 Parametric EMT Conduit",
+      "tag": "Electrical \u00b7 Replaces Dec 4 #23",
+      "meta": "Dynamic tube routing \u00b7 0 .glb",
+      "desc": "Routes galvanized EMT + straps between J-Box, lights & panel",
+      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P07_emt_conduit_system.png"
     }
   ]
 }
