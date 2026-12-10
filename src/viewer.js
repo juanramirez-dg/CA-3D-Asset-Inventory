@@ -1,5 +1,5 @@
 // Studio viewer that follows the "3D Dev Handoff" look-dev recipe:
-// AgX tone mapping, RoomEnvironment IBL (0.85), warm 3-point rig, matte studio floor
+// AgX tone mapping, RoomEnvironment IBL (0.85), warm 3-point rig, matte neutral studio floor
 // with soft contact shadow, ~38° vertical FOV, plus the live runtime hooks (rotors, LED).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -7,9 +7,24 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const BACKDROP = new THREE.Color('#DBD6CC');
+// Neutral grey cyclorama sampled from the Cycles studio renders (renders/*.png),
+// so the viewer matches the card images rather than tinting every asset warm.
+const STUDIO_TOP = '#B8B7B6';
+const STUDIO_HORIZON = new THREE.Color('#D6D5D3');
+const FLOOR = '#DAD9D7';
 const NIGHT_BACKDROP = new THREE.Color('#2a2c30');
-const FLOOR = '#DFD9CF';
+
+// Per-asset material fixes so the live model matches its studio render.
+// 01_container_20ft ships a rust-red diffuse texture (from the original KB3D source) that the
+// Blender render does not use; drop it and keep the neutral base color + normal map.
+const MATERIAL_FIXES = {
+  '01_container_20ft': {
+    Container_Body_Neutral: (m) => {
+      m.map = null;
+      m.needsUpdate = true;
+    },
+  },
+};
 
 // Spin hooks from the handoff: which parts rotate, around which axis, and how fast (rad/s).
 const SPIN_HOOKS = {
@@ -40,8 +55,9 @@ export class StudioViewer {
     this.renderer = renderer;
 
     const scene = new THREE.Scene();
-    scene.background = BACKDROP.clone();
-    scene.fog = new THREE.Fog(BACKDROP.clone(), 10, 40);
+    this.dayBackground = studioGradientTexture();
+    scene.background = this.dayBackground;
+    scene.fog = new THREE.Fog(STUDIO_HORIZON.clone(), 10, 40);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.85;
@@ -102,7 +118,16 @@ export class StudioViewer {
 
   load(assetId, url) {
     if (!this.cache.has(assetId)) {
-      const p = this.loader.loadAsync(url).then((gltf) => gltf.scene);
+      const p = this.loader.loadAsync(url).then((gltf) => {
+        const fixes = MATERIAL_FIXES[assetId];
+        if (fixes) {
+          gltf.scene.traverse((o) => {
+            if (!o.isMesh) return;
+            (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => fixes[m.name]?.(m));
+          });
+        }
+        return gltf.scene;
+      });
       p.catch(() => this.cache.delete(assetId));
       this.cache.set(assetId, p);
     }
@@ -191,8 +216,8 @@ export class StudioViewer {
       if (m.emissive.getHex() === 0) m.emissive.set('#FFF0C2');
       m.emissiveIntensity = dark ? LED_HOOK.night : LED_HOOK.day;
     });
-    this.scene.background.copy(dark ? NIGHT_BACKDROP : BACKDROP);
-    this.scene.fog.color.copy(this.scene.background);
+    this.scene.background = dark ? NIGHT_BACKDROP : this.dayBackground;
+    this.scene.fog.color.copy(dark ? NIGHT_BACKDROP : STUDIO_HORIZON);
     this.scene.environmentIntensity = dark ? 0.12 : 0.85;
     this.rig.forEach((r) => (r.light.intensity = r.base * (dark ? 0.15 : 1)));
   }
@@ -263,6 +288,22 @@ export class StudioViewer {
 function isAncestor(a, b) {
   for (let p = b.parent; p; p = p.parent) if (p === a) return true;
   return false;
+}
+
+function studioGradientTexture() {
+  const c = document.createElement('canvas');
+  c.width = 2;
+  c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, STUDIO_TOP);
+  grad.addColorStop(0.55, `#${STUDIO_HORIZON.getHexString()}`);
+  grad.addColorStop(1, `#${STUDIO_HORIZON.getHexString()}`);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 2, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 function radialShadowTexture() {
