@@ -1,38 +1,47 @@
-// Studio viewer that follows the "3D Dev Handoff" look-dev recipe:
-// AgX tone mapping, RoomEnvironment IBL (0.85), warm 3-point rig, matte neutral studio floor
-// with soft contact shadow, ~38° vertical FOV, plus the live runtime hooks (rotors, LED).
+// StudioViewer: Standalone Model-Viewer-style individual 3D asset inspector
+// Follows the "3D Dev Handoff" look-dev recipe (AgX, RoomEnvironment IBL 0.85, warm 3-point rig,
+// neutral studio floor with soft contact shadow) plus live runtime hooks:
+// - Rotor / turbine spin (23, 24, 21, 07)
+// - Interactive open/close animation for doors, sliding doors, roll-up curtain, and windows
+// - Night LED toggle (25, 13)
+// - Wireframe & Bounding Box dimension inspection
+
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { MOD_SPECS } from './assetSpecs.js';
 
-// Neutral grey cyclorama sampled from the Cycles studio renders (renders/*.png),
-// so the viewer matches the card images rather than tinting every asset warm.
-const STUDIO_TOP = '#B8B7B6';
-const STUDIO_HORIZON = new THREE.Color('#D6D5D3');
-const FLOOR = '#DAD9D7';
-const NIGHT_BACKDROP = new THREE.Color('#2a2c30');
+const STUDIO_TOP = '#BEBDBB';
+const STUDIO_HORIZON = new THREE.Color('#D8D6D3');
+const FLOOR = '#DCDAD7';
+const NIGHT_BACKDROP = new THREE.Color('#22252b');
 
-// Spin hooks: each rebuilt .glb exports an empty pivot node ('rotor', 'turbine_head') sitting on
-// the spin axis. GLTFLoader strips dots from names, so Blender's 'rotor.001' arrives as 'rotor001'.
 const SPIN_HOOKS = {
   '23_hvac_rooftop_pkg': { match: /^rotor\d*$/, axis: 'y', speed: 6 },
   '24_exhaust_fan_wall': { match: /^rotor\d*$/, axis: 'z', speed: 8 },
   '21_minisplit_outdoor': { match: /^rotor\d*$/, axis: 'z', speed: 7 },
-  '07_turbine_vent_12in': { match: /^turbine_head\d*$/, axis: 'y', speed: 1.2 },
+  '07_turbine_vent_12in': { match: /^turbine_head\d*$/, axis: 'y', speed: 1.4 },
 };
-const LED_HOOK = { id: '25_exterior_led_wallpack', material: 'PBR_LED_Lens', day: 0, night: 2.4 };
+const LED_IDS = new Set(['25_exterior_led_wallpack', '13_led_strip_4ft']);
 
 export class StudioViewer {
   constructor(container) {
     this.container = container;
-    this.cache = new Map(); // Map<assetId, Promise<THREE.Group>>
+    this.cache = new Map();
     this.clock = new THREE.Clock();
     this.spinners = [];
     this.ledMaterials = [];
+    this.animTargets = {};
+    this.animSpec = null;
     this.animate = true;
+    this.openOn = false;
+    this.openProgress = 0;
     this.night = false;
+    this.wireframe = false;
+    this.showBounds = false;
+    this.boundsHelper = null;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -47,13 +56,13 @@ export class StudioViewer {
     const scene = new THREE.Scene();
     this.dayBackground = studioGradientTexture();
     scene.background = this.dayBackground;
-    scene.fog = new THREE.Fog(STUDIO_HORIZON.clone(), 10, 40);
+    scene.fog = new THREE.Fog(STUDIO_HORIZON.clone(), 10, 42);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.85;
+    pmrem.dispose();
     this.scene = scene;
 
-    // 3-point rig. Positions are the handoff values; they get rescaled to each model's size.
     this.rig = [
       { light: new THREE.DirectionalLight('#FFFDF2', 2.4), pos: new THREE.Vector3(6.5, 8.0, 7.0), shadow: true },
       { light: new THREE.DirectionalLight('#EBF5FF', 0.85), pos: new THREE.Vector3(-7.5, 5.0, 4.5) },
@@ -81,7 +90,7 @@ export class StudioViewer {
 
     const contact = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
-      new THREE.MeshBasicMaterial({ map: radialShadowTexture(), transparent: true, opacity: 0.42, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: radialShadowTexture(), transparent: true, opacity: 0.4, depthWrite: false })
     );
     contact.rotation.x = -Math.PI / 2;
     contact.position.y = 0.001;
@@ -89,11 +98,12 @@ export class StudioViewer {
     scene.add(contact);
     this.contact = contact;
 
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.01, 200);
+    this.camera = new THREE.PerspectiveCamera(36, 1, 0.01, 200);
     this.controls = new OrbitControls(this.camera, renderer.domElement);
     this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.08;
     this.controls.maxPolarAngle = Math.PI / 2 - 0.02;
-    this.controls.autoRotateSpeed = 0.8;
+    this.controls.autoRotateSpeed = 0.9;
 
     const loader = new GLTFLoader();
     const draco = new DRACOLoader();
@@ -117,29 +127,49 @@ export class StudioViewer {
 
   async show(assetId, url) {
     this.currentId = assetId;
+    this.openOn = false;
+    this.openProgress = 0;
+
     const source = await this.load(assetId, url);
-    if (this.currentId !== assetId) return; // user already opened another asset
+    if (this.currentId !== assetId) return;
 
     if (this.model) this.scene.remove(this.model);
+    if (this.boundsHelper) {
+      this.scene.remove(this.boundsHelper);
+      this.boundsHelper = null;
+    }
+
     const model = source.clone(true);
+    let meshCount = 0;
     model.traverse((o) => {
       if (o.isMesh) {
+        meshCount++;
         o.castShadow = true;
         o.receiveShadow = true;
+        // Clone materials so wireframe/emissive toggles never mutate cache
+        o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
       }
     });
+    this.meshCount = meshCount;
 
-    // Sit the model on the floor (Y = 0) and centre it in X/Z.
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     model.position.set(-center.x, -box.min.y, -center.z);
+
     const wrapper = new THREE.Group();
     wrapper.add(model);
     this.scene.add(wrapper);
     this.model = wrapper;
+    this.modelSize = size;
+
+    const worldBox = new THREE.Box3().setFromObject(wrapper);
+    this.boundsHelper = new THREE.Box3Helper(worldBox, 0x111316);
+    this.boundsHelper.visible = this.showBounds;
+    this.scene.add(this.boundsHelper);
 
     this.setupHooks(assetId, model);
+    this.applyWireframe();
     this.frame(size);
     this.setNight(this.night);
   }
@@ -147,24 +177,36 @@ export class StudioViewer {
   setupHooks(assetId, model) {
     this.spinners = [];
     this.ledMaterials = [];
+    this.animTargets = {};
+    this.animSpec = MOD_SPECS[assetId]?.anim || null;
+
     const hook = SPIN_HOOKS[assetId];
-    if (hook) {
-      model.traverse((o) => {
-        if (hook.match.test(o.name)) this.spinners.push({ obj: o, axis: hook.axis, speed: hook.speed });
-      });
-    }
-    if (assetId === LED_HOOK.id) {
-      // Clone the lens material so the day/night toggle never leaks into the cached source scene.
-      const swap = (m) => {
-        if (m.name !== LED_HOOK.material) return m;
-        const copy = m.clone();
-        this.ledMaterials.push(copy);
-        return copy;
-      };
-      model.traverse((o) => {
-        if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material);
-      });
-    }
+    const isLed = LED_IDS.has(assetId);
+
+    model.traverse((o) => {
+      if (hook && hook.match.test(o.name)) {
+        this.spinners.push({ obj: o, axis: hook.axis, speed: hook.speed });
+      }
+      if (isLed && o.isMesh) {
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of mats) {
+          if (m.name.includes('LED') || m.name.includes('Glow') || m.name.includes('Diffuser')) {
+            this.ledMaterials.push(m);
+          }
+        }
+      }
+      if (this.animSpec) {
+        if (this.animSpec.node && this.animSpec.node.test(o.name) && !this.animTargets.main) {
+          this.animTargets.main = { obj: o, basePos: o.position.clone(), baseRot: o.rotation.clone(), baseScale: o.scale.clone() };
+        }
+        if (this.animSpec.left && this.animSpec.left.test(o.name) && !this.animTargets.left) {
+          this.animTargets.left = { obj: o, baseRot: o.rotation.clone() };
+        }
+        if (this.animSpec.right && this.animSpec.right.test(o.name) && !this.animTargets.right) {
+          this.animTargets.right = { obj: o, baseRot: o.rotation.clone() };
+        }
+      }
+    });
   }
 
   get hasLed() {
@@ -175,26 +217,51 @@ export class StudioViewer {
     return this.spinners.length > 0;
   }
 
+  get hasOpenAnim() {
+    return Boolean(this.animSpec && (this.animTargets.main || this.animTargets.left));
+  }
+
+  setOpen(on) {
+    this.openOn = on;
+  }
+
+  setWireframe(on) {
+    this.wireframe = on;
+    this.applyWireframe();
+  }
+
+  applyWireframe() {
+    if (!this.model) return;
+    this.model.traverse((o) => {
+      if (!o.isMesh) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach((m) => (m.wireframe = this.wireframe));
+    });
+  }
+
+  setBoundsVisible(on) {
+    this.showBounds = on;
+    if (this.boundsHelper) this.boundsHelper.visible = on;
+  }
+
   setNight(night) {
     this.night = night;
-    const isLed = this.hasLed;
-    const dark = night && isLed;
+    const dark = night;
     this.ledMaterials.forEach((m) => {
       if (m.emissive.getHex() === 0) m.emissive.set('#FFF0C2');
-      m.emissiveIntensity = dark ? LED_HOOK.night : LED_HOOK.day;
+      m.emissiveIntensity = dark ? 2.4 : 0.0;
     });
     this.scene.background = dark ? NIGHT_BACKDROP : this.dayBackground;
     this.scene.fog.color.copy(dark ? NIGHT_BACKDROP : STUDIO_HORIZON);
-    this.scene.environmentIntensity = dark ? 0.12 : 0.85;
-    this.rig.forEach((r) => (r.light.intensity = r.base * (dark ? 0.15 : 1)));
+    this.scene.environmentIntensity = dark ? 0.14 : 0.85;
+    this.rig.forEach((r) => (r.light.intensity = r.base * (dark ? 0.16 : 1)));
   }
 
   frame(size) {
     const radius = Math.max(size.length() / 2, 0.05);
     const height = size.y;
-
-    // Rescale the handoff rig (authored for a ~6 m container) to this model.
     const scale = radius / 3.3;
+
     for (const r of this.rig) {
       r.light.position.copy(r.pos).multiplyScalar(scale);
       r.light.target.position.set(0, height / 2, 0);
@@ -214,15 +281,15 @@ export class StudioViewer {
     this.scene.fog.far = radius * 18;
 
     const fov = THREE.MathUtils.degToRad(this.camera.fov);
-    const dist = (radius / Math.sin(fov / 2)) * 1.05;
-    const target = new THREE.Vector3(0, height * 0.45, 0);
-    const dir = new THREE.Vector3(1, 0.55, 1.35).normalize();
+    const dist = (radius / Math.sin(fov / 2)) * 1.08;
+    const target = new THREE.Vector3(0, height * 0.46, 0);
+    const dir = new THREE.Vector3(0.95, 0.48, 1.35).normalize();
     this.camera.near = Math.max(radius / 100, 0.005);
     this.camera.far = radius * 60;
     this.camera.position.copy(target).addScaledVector(dir, dist);
     this.camera.updateProjectionMatrix();
     this.controls.target.copy(target);
-    this.controls.minDistance = radius * 0.6;
+    this.controls.minDistance = radius * 0.55;
     this.controls.maxDistance = radius * 8;
     this.controls.update();
     this.home = { pos: this.camera.position.clone(), target: target.clone() };
@@ -245,8 +312,37 @@ export class StudioViewer {
 
   tick() {
     const dt = Math.min(this.clock.getDelta(), 0.1);
-    if (!this.container.isConnected || !this.container.offsetParent) return; // modal hidden
-    if (this.animate) this.spinners.forEach((s) => (s.obj.rotation[s.axis] += s.speed * dt));
+    if (!this.container.isConnected || !this.container.offsetParent) return;
+
+    if (this.animate) {
+      this.spinners.forEach((s) => (s.obj.rotation[s.axis] += s.speed * dt));
+    }
+
+    if (this.animSpec) {
+      const target = this.openOn ? 1 : 0;
+      if (Math.abs(this.openProgress - target) > 0.001) {
+        this.openProgress += (target - this.openProgress) * Math.min(1, dt * 6.5);
+      } else {
+        this.openProgress = target;
+      }
+      const op = this.openProgress;
+      if (this.animSpec.kind === 'hinge' && this.animTargets.main) {
+        this.animTargets.main.obj.rotation[this.animSpec.axis] =
+          this.animTargets.main.baseRot[this.animSpec.axis] + this.animSpec.amount * op;
+      } else if (this.animSpec.kind === 'double-hinge') {
+        if (this.animTargets.left) this.animTargets.left.obj.rotation.y = this.animTargets.left.baseRot.y + this.animSpec.amount * op;
+        if (this.animTargets.right) this.animTargets.right.obj.rotation.y = this.animTargets.right.baseRot.y - this.animSpec.amount * op;
+      } else if (this.animSpec.kind === 'slide-x' && this.animTargets.main) {
+        this.animTargets.main.obj.position.x = this.animTargets.main.basePos.x + this.animSpec.amount * op;
+      } else if (this.animSpec.kind === 'tilt-x' && this.animTargets.main) {
+        this.animTargets.main.obj.rotation.x = this.animTargets.main.baseRot.x + this.animSpec.amount * op;
+      } else if (this.animSpec.kind === 'rollup' && this.animTargets.main) {
+        const m = this.animTargets.main;
+        m.obj.scale.y = Math.max(0.12, m.baseScale.y * (1 - 0.85 * op));
+        m.obj.position.y = m.basePos.y + this.animSpec.liftY * op;
+      }
+    }
+
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
   }
@@ -273,8 +369,8 @@ function radialShadowTexture() {
   c.width = c.height = 128;
   const g = c.getContext('2d');
   const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(0,0,0,0.9)');
-  grad.addColorStop(0.45, 'rgba(0,0,0,0.45)');
+  grad.addColorStop(0, 'rgba(0,0,0,0.85)');
+  grad.addColorStop(0.45, 'rgba(0,0,0,0.42)');
   grad.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = grad;
   g.fillRect(0, 0, 128, 128);

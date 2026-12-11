@@ -3,45 +3,199 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hybrid 3D Asset Inventory · Container Alliance</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%2318181b%22/%3E%3C/svg%3E" />
+    <title>CA 3D Lab · Asset Gallery &amp; 3D Tester</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23111316%22/%3E%3Cpath d=%22M8 3.2L12.4 5.7v4.6L8 12.8 3.6 10.3V5.7z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.3%22/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <main class="page">
-      <header class="header">
-        <div class="header-top">
-          <h1 id="header-title"></h1>
-          <span class="pill pill--ok" id="header-pill"></span>
-        </div>
-        <p class="header-sub" id="header-sub"></p>
-        <p class="header-note" id="header-note"></p>
-      </header>
-      <div id="groups"></div>
-    </main>
-
-    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-      <div class="viewer-bar">
-        <div class="viewer-heading">
-          <h2 id="viewer-title"></h2>
-          <p id="viewer-meta"></p>
-        </div>
-        <div class="viewer-actions">
-          <button type="button" class="btn" data-action="motion" hidden>Pause motion</button>
-          <button type="button" class="btn" data-action="night" hidden>Night</button>
-          <button type="button" class="btn" data-action="rotate">Auto-rotate</button>
-          <button type="button" class="btn" data-action="reset">Reset view</button>
-          <a class="btn" data-action="download" download>.glb</a>
-          <button type="button" class="btn btn--close" data-action="close" aria-label="Close">✕</button>
+    <!-- Persistent Minimalist Topbar (56px) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2L13.4 5v6L8 14 2.6 11V5L8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M8 8v6M8 8l5.4-3M8 8L2.6 5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">CA 3D Lab</span>
+          <span class="brand-sub">3D Asset Tester</span>
         </div>
       </div>
+
+      <!-- 2 Simple Top-Level Tabs: Asset Gallery FIRST (Default), 3D Tester SECOND -->
+      <nav class="topbar-tabs" role="tablist" aria-label="Workspace mode">
+        <button type="button" class="tab-btn" role="tab" data-tab="gallery" aria-selected="true">
+          <span>Asset Gallery (38)</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tester" aria-selected="false">
+          <span>3D Tester</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <!-- Gallery right controls (default visible) -->
+        <div class="topbar-group" id="topbar-gallery-tools">
+          <div class="search-box">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="search" id="gallery-search" placeholder="Search 38 assets..." autocomplete="off" />
+          </div>
+          <span class="pill pill--ok">31 .glb · 510 KB</span>
+        </div>
+
+        <!-- Tester right controls (container size + Reset) -->
+        <div class="topbar-group" id="topbar-tester-tools" hidden>
+          <div class="seg-group" id="shell-switcher" aria-label="Container size"></div>
+          <button type="button" class="pill-btn" id="btn-reset-tester" title="Clear all parts from container">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1 (DEFAULT): ASSET GALLERY (Individual 3D Model Viewer)         -->
+    <!-- =================================================================== -->
+    <section class="view view--gallery" id="view-gallery">
+      <main class="page">
+        <div class="gallery-hero">
+          <div class="gallery-hero-text">
+            <h1>Asset Gallery</h1>
+            <p class="gallery-sub">31 modular 3D models &amp; 7 dynamic systems · Click any object to inspect in 3D</p>
+          </div>
+          <div class="gallery-filters" id="gallery-filters"></div>
+        </div>
+        <div id="groups"></div>
+      </main>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 3D TESTER (Ultra-Simple Single-Rail Model-Viewer Tester)     -->
+    <!-- =================================================================== -->
+    <section class="view view--tester" id="view-tester" hidden>
+      <!-- Left/Center: 78% Airy Full-Bleed 3D Stage -->
+      <div class="tester-stage-wrap" id="tester-stage-wrap">
+        <div class="sandbox-stage" id="sandbox-canvas"></div>
+        <div class="stage-status" id="sandbox-status" hidden></div>
+
+        <!-- Top-Left: 5 Simple Camera Angles -->
+        <div class="cam-bar" id="cam-bar" role="toolbar" aria-label="Camera angles">
+          <button type="button" class="cam-btn" data-cam="iso" aria-pressed="true">3/4</button>
+          <button type="button" class="cam-btn" data-cam="front" aria-pressed="false">Front</button>
+          <button type="button" class="cam-btn" data-cam="back" aria-pressed="false">Back</button>
+          <button type="button" class="cam-btn" data-cam="rear" aria-pressed="false">End</button>
+          <button type="button" class="cam-btn" data-cam="roof" aria-pressed="false">Roof</button>
+        </div>
+
+        <!-- Top-Right Status Badge when See Inside is ON -->
+        <div class="inside-badge" id="inside-badge" hidden>Inside View · Front wall &amp; roof hidden</div>
+
+        <!-- Subtle Solid-Collision / Space Toast -->
+        <div class="toast-pill" id="sandbox-toast" hidden></div>
+
+        <!-- Floating Contextual Action Pill (ONLY appears when a part is selected!) -->
+        <div class="sel-pill" id="sel-pill" hidden></div>
+
+        <!-- On-Object Left/Right Nudge Handles + Bottom Distance Readout -->
+        <button type="button" class="drag-handle" id="handle-left" hidden aria-label="Move left">‹</button>
+        <button type="button" class="drag-handle" id="handle-right" hidden aria-label="Move right">›</button>
+        <div class="dim-pill" id="dim-pill" hidden>
+          <span id="dim-text"></span>
+          <span class="dim-badge" id="dim-badge">FIT OK</span>
+        </div>
+
+        <!-- Bottom-Center: ONLY 3 Plain-English Controls -->
+        <div class="dock" role="toolbar" aria-label="3D view controls">
+          <button type="button" class="dock-btn" id="btn-see-inside" aria-pressed="false">See Inside</button>
+          <button type="button" class="dock-btn" id="btn-open-doors" aria-pressed="false">Open Doors</button>
+          <button type="button" class="dock-btn" id="btn-xray" aria-pressed="false">X-Ray Seams</button>
+        </div>
+
+        <div class="stage-hint">Click any part to move · Drag along wall · Scroll to zoom</div>
+      </div>
+
+      <!-- Right: ONE Clean 320px Panel (Add Parts | On Container) -->
+      <aside class="right-rail" aria-label="Container parts panel">
+        <div class="rail-tabs" role="tablist">
+          <button type="button" class="rail-tab" data-rail="add" aria-selected="true">Add Parts</button>
+          <button type="button" class="rail-tab" data-rail="placed" aria-selected="false">On Container (<span id="placed-count">0</span>)</button>
+        </div>
+
+        <!-- Rail View A: Add & Remove Parts (+ Add / - N +) -->
+        <div class="rail-body" id="rail-add">
+          <div class="rail-search">
+            <input type="search" id="part-search" placeholder="Search doors, windows, AC..." autocomplete="off" />
+          </div>
+          <div class="cat-pills" id="tester-cats"></div>
+          <div class="part-list" id="tester-part-list"></div>
+
+          <!-- Compact Plain-English Finish Footer -->
+          <div class="finish-card">
+            <div class="finish-row">
+              <span>Container Color</span>
+              <div class="paint-dots" id="paint-dots"></div>
+            </div>
+            <div class="finish-row">
+              <span>Floor</span>
+              <div class="floor-pills" id="floor-pills"></div>
+            </div>
+            <label class="finish-row finish-row--toggle">
+              <span>Finished Interior Walls</span>
+              <input type="checkbox" class="toggle-input" id="chk-interior-walls" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Rail View B: On Container (Placed List + Fit Status + Clear All) -->
+        <div class="rail-body" id="rail-placed" hidden>
+          <div class="fit-banner" id="fit-banner"></div>
+          <div class="placed-list" id="placed-list"></div>
+          <button type="button" class="clear-btn" id="btn-clear-all">Clear All Parts</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SOLO MODEL VIEWER MODAL (Clean Model-Viewer Aesthetic)              -->
+    <!-- =================================================================== -->
+    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
       <div class="viewer-stage">
         <div class="viewer-canvas" id="viewer-canvas"></div>
         <img class="viewer-image" id="viewer-image" alt="" hidden />
-        <div class="viewer-status" id="viewer-status" hidden></div>
+        <div class="stage-status" id="viewer-status" hidden></div>
+
+        <div class="viewer-float-top">
+          <div class="viewer-card-head">
+            <div class="viewer-title-row">
+              <h2 id="viewer-title"></h2>
+              <span class="viewer-index" id="viewer-index">1 / 38</span>
+            </div>
+            <p id="viewer-meta"></p>
+          </div>
+          <div class="viewer-top-right">
+            <button type="button" class="btn btn--primary" data-action="test-sandbox" hidden>Test on Container →</button>
+            <button type="button" class="icon-btn icon-btn--close" data-action="close" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <!-- Prev / Next Asset Navigation Arrows -->
+        <button type="button" class="viewer-nav viewer-nav--prev" data-action="prev" aria-label="Previous asset">
+          <span>‹</span>
+        </button>
+        <button type="button" class="viewer-nav viewer-nav--next" data-action="next" aria-label="Next asset">
+          <span>›</span>
+        </button>
+
+        <div class="viewer-float-bottom" id="viewer-controls">
+          <button type="button" class="dock-btn" data-action="open-anim" aria-pressed="false" hidden>Open Door</button>
+          <button type="button" class="dock-btn" data-action="motion" aria-pressed="true" hidden>Pause Fan</button>
+          <button type="button" class="dock-btn" data-action="wireframe" aria-pressed="false">Wireframe</button>
+          <button type="button" class="dock-btn" data-action="rotate" aria-pressed="false">Auto-Rotate</button>
+          <button type="button" class="dock-btn" data-action="reset">Reset</button>
+          <a class="dock-btn" data-action="download" download>.glb</a>
+        </div>
+        <div class="viewer-hint">Drag to orbit · Scroll to zoom · ← / → keys for previous &amp; next</div>
       </div>
     </dialog>
 
