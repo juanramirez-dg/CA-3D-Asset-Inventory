@@ -18,8 +18,8 @@ const fixed = (rows) =>
 
 export const HEADER = {
   title: 'Hybrid 3D Asset Inventory (Production Kit · Category Organized)',
-  pill: '37 / 37 COMPLETE · 652 KB TOTAL .GLB · 360 QA VERIFIED',
-  sub: 'Container Alliance Production Kit  ·  37 total entries  /  30 Fixed Draco .glb Assets (651.9 KB combined) + 7 Procedural Three.js Systems',
+  pill: '42 / 42 COMPLETE · 652 KB TOTAL .GLB · 360 QA VERIFIED',
+  sub: 'Container Alliance Production Kit  ·  42 total entries  /  30 Fixed Draco .glb Assets (651.9 KB combined) + 12 Procedural Three.js Systems',
   note: 'Organized by category for 1:1 parity with Dec 4 prototype (left). Every opening is double-sided/see-through for Cut View, every shell has 6 semantic walls, and all meshes are joined to 1 to 6 draw calls.',
 };
 
@@ -97,16 +97,21 @@ export const GROUPS = [
     ]),
   },
   {
-    title: '08 · Procedural Systems · Three.js Dynamic Logic (7 Systems · 0 .glb)',
-    note: 'Generated mathematically in Three.js so openings, paint, clearances, floors, insulation, Cut View, and EMT conduit scale live to any container.',
+    title: '08 · Procedural Systems · Three.js Code (12 Systems · 0 .glb)',
+    note: 'Built in code (scene.js, app.js, dimensions.js) on top of the GLB models. They add no download weight. Preview images are captures from the live web.',
     items: [
-      ['P01', 'Live Wall Cutout Shader', 'P01_wall_cutout_shader', 'Shader · MAXHOLES = 24', 'GLSL fragment cutout · 0 .glb', 'Perforates corrugated steel & FRP live behind openings'],
-      ['P02', 'Dynamic Paint System', 'P02_dynamic_paint_system', 'Material · Shared Metal PBR', 'Dynamic RAL color · 0 extra textures', 'Applies any exterior/interior paint color live'],
-      ['P03', 'Snap & Clearances', 'P03_snap_clearance_guardrails', 'Layout Math · 8" Min Spacing', 'Deterministic bounds · 0 .glb', 'Silent snapping + corner-post exclusion guardrails'],
-      ['P04', 'Parametric Flooring', 'P04_parametric_flooring', 'Interior · Replaces Dec 4 #18', "Tileable PBR plane · 10'/20'/40'", 'Oak Vinyl, Gray Epoxy, Plywood & Diamond Plate'],
-      ['P05', 'Parametric R-13 Wall', 'P05_parametric_insulation_r13', 'Interior · Thermal Lining', 'Auto-fit wall lining · 0 .glb', 'Studs + R-13 batt + white FRP wrapping openings'],
-      ['P06', 'Cut View Interior Slice', 'P06_cut_view_interior_slice', 'Viewport · Wall/Roof Toggle', 'Live mesh visibility · 0 extra models', 'Slices open front wall + roof to inspect interior'],
-      ['P07', 'Parametric EMT Conduit', 'P07_emt_conduit_system', 'Electrical · Replaces Dec 4 #23', 'Dynamic tube routing · 0 .glb', 'Routes galvanized EMT + straps between J-Box & lights'],
+      ['P01', 'Wall & roof cutouts', 'P01_wall_roof_cutouts', 'Applies to: 11 parts cut an opening', 'scene.js · punch()', 'Shader hides the wall inside each opening. Positions are uniforms, so dragging a part never recompiles. Shadows use the same holes.'],
+      ['P02', 'Exterior & interior paint', 'P02_exterior_interior_paint', 'Applies to: 8 exterior + 4 interior colors', 'scene.js · bindPanelPaint()', 'Each wall shows the outside or inside color depending on which side the camera is on.'],
+      ['P03', 'Floor finishes', 'P03_floor_finishes', 'Applies to: Plywood · Vinyl · Epoxy · Aluminum', 'scene.js · draw()', 'Recolors the shell floor material. No extra models.'],
+      ['P04', 'Cargo door hinge', 'P04_cargo_door_hinge', 'Applies to: All 4 shells', 'scene.js · hingeCargo()', 'Splits the shell cargo doors into two leaves at load and hinges them ±91°. The lockbox follows the right leaf.'],
+      ['P05', 'Open / close animations', 'P05_open_close_animations', 'Applies to: 8 parts + cargo doors', 'scene.js · animatePart()', 'Animates named nodes (door_leaf, leaf_L/R, sash, curtain) with a 0.5 s ease. Roll-up curtain is clipped. "Open all" or one at a time.'],
+      ['P06', 'Spinning rotors', 'P06_spinning_rotors', 'Applies to: Turbine vent · Rooftop HVAC', 'scene.js · loop()', 'Spin when the camera is above the roof. Paused with reduced motion.'],
+      ['P07', 'Glass treatment', 'P07_glass_treatment', 'Applies to: All windows', 'scene.js · paneFor()', 'Sliding and awning windows get one tinted pane; other glass is re-tinted so windows read clearly in renders.'],
+      ['P08', 'See inside (cut-away)', 'P08_see_inside_cutaway', 'Applies to: See inside button', 'scene.js · cut()', 'Hides the front wall, roof and the parts on them to show the interior and floor.'],
+      ['P09', 'Placement & clearance rules', 'P09_placement_clearance_rules', 'Applies to: Every placed part', 'app.js · fits() · placement.js', '1 ft steps along the wall, 1 in vertical steps, default height per part, 0.21 m end and 0.12 m gap clearance. Overlaps are blocked.'],
+      ['P10', 'Staging: light & shadows', 'P10_staging_light_shadows', 'Applies to: Whole scene', 'scene.js · setup', 'Room environment light, soft sun shadows (2048 px), blurred contact shadow and neutral tone mapping.'],
+      ['P11', 'Quote photos', 'P11_quote_photos', 'Applies to: Review + quote', 'scene.js · photos()', 'Renders Overview, Front, Back and Cargo doors (plus End, Roof, Interior if used) at 1440 × 935 with doors closed.'],
+      ['P12', '2D plan & measurements', 'P12_2d_plan_measurements', 'Applies to: 2D plan · Measure', 'app.js · showPlan() · dimensions.js', 'Top-view SVG built from the same data. 3D dimensions are defined in model space and projected to the screen.'],
     ].map(([num, title, id, subtitle, file, detail]) => ({ num, title, id, subtitle, file, detail, kind: 'procedural' })),
   },
 ];

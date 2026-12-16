@@ -1,8 +1,8 @@
 {
-  "architecture": "Hybrid 3D (30 Fixed Modular Draco .glb Assets + 7 Procedural Three.js Systems)",
+  "architecture": "Hybrid 3D (30 Fixed Modular Draco .glb Assets + 12 Procedural Three.js Systems)",
   "fixed_glb_count": 30,
-  "procedural_systems_count": 7,
-  "total_visualized_elements": 37,
+  "procedural_systems_count": 12,
+  "total_visualized_elements": 42,
   "total_fixed_glb_kb": 651.9,
   "fixed_assets": [
     {
@@ -548,60 +548,100 @@
   ],
   "procedural_systems": [
     {
-      "id": "P01_wall_cutout_shader",
-      "title": "P01 \u00b7 Live Wall Cutout Shader",
-      "tag": "Shader \u00b7 MAXHOLES = 24",
-      "meta": "GLSL fragment cutout \u00b7 0 .glb",
-      "desc": "Perforates corrugated steel & FRP live behind openings",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P01_wall_cutout_shader.png"
+      "id": "P01_wall_roof_cutouts",
+      "title": "P01 \u00b7 Wall & roof cutouts",
+      "tag": "Applies to: 11 parts cut an opening",
+      "meta": "scene.js \u00b7 punch()",
+      "desc": "Shader hides the wall inside each opening. Positions are uniforms, so dragging a part never recompiles. Shadows use the same holes.",
+      "render_path": "public/renders/procedural/P01_wall_roof_cutouts.png"
     },
     {
-      "id": "P02_dynamic_paint_system",
-      "title": "P02 \u00b7 Dynamic Paint System",
-      "tag": "Material \u00b7 Shared Metal PBR",
-      "meta": "Dynamic RAL color \u00b7 0 extra textures",
-      "desc": "Applies any exterior/interior paint color live",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P02_dynamic_paint_system.png"
+      "id": "P02_exterior_interior_paint",
+      "title": "P02 \u00b7 Exterior & interior paint",
+      "tag": "Applies to: 8 exterior + 4 interior colors",
+      "meta": "scene.js \u00b7 bindPanelPaint()",
+      "desc": "Each wall shows the outside or inside color depending on which side the camera is on.",
+      "render_path": "public/renders/procedural/P02_exterior_interior_paint.png"
     },
     {
-      "id": "P03_snap_clearance_guardrails",
-      "title": "P03 \u00b7 Snap & Clearances",
-      "tag": "Layout Math \u00b7 8\" Min Spacing",
-      "meta": "Deterministic bounds \u00b7 0 .glb",
-      "desc": "Silent snapping + corner-post exclusion guardrails",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P03_snap_clearance_guardrails.png"
+      "id": "P03_floor_finishes",
+      "title": "P03 \u00b7 Floor finishes",
+      "tag": "Applies to: Plywood \u00b7 Vinyl \u00b7 Epoxy \u00b7 Aluminum",
+      "meta": "scene.js \u00b7 draw()",
+      "desc": "Recolors the shell floor material. No extra models.",
+      "render_path": "public/renders/procedural/P03_floor_finishes.png"
     },
     {
-      "id": "P04_parametric_flooring",
-      "title": "P04 \u00b7 Parametric Flooring",
-      "tag": "Interior \u00b7 Replaces Dec 4 #18",
-      "meta": "Tileable PBR plane \u00b7 10'/20'/40'",
-      "desc": "Oak Vinyl, Gray Epoxy, Plywood & Diamond Plate",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P04_parametric_flooring.png"
+      "id": "P04_cargo_door_hinge",
+      "title": "P04 \u00b7 Cargo door hinge",
+      "tag": "Applies to: All 4 shells",
+      "meta": "scene.js \u00b7 hingeCargo()",
+      "desc": "Splits the shell cargo doors into two leaves at load and hinges them \u00b191\u00b0. The lockbox follows the right leaf.",
+      "render_path": "public/renders/procedural/P04_cargo_door_hinge.png"
     },
     {
-      "id": "P05_parametric_insulation_r13",
-      "title": "P05 \u00b7 Parametric R-13 Wall",
-      "tag": "Interior \u00b7 Thermal Lining",
-      "meta": "Auto-fit wall lining \u00b7 0 .glb",
-      "desc": "Studs + R-13 batt + white FRP wrapping openings",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P05_parametric_insulation_r13.png"
+      "id": "P05_open_close_animations",
+      "title": "P05 \u00b7 Open / close animations",
+      "tag": "Applies to: 8 parts + cargo doors",
+      "meta": "scene.js \u00b7 animatePart()",
+      "desc": "Animates named nodes (door_leaf, leaf_L/R, sash, curtain) with a 0.5 s ease. Roll-up curtain is clipped. \"Open all\" or one at a time.",
+      "render_path": "public/renders/procedural/P05_open_close_animations.png"
     },
     {
-      "id": "P06_cut_view_interior_slice",
-      "title": "P06 \u00b7 Cut View Interior Slice",
-      "tag": "Viewport \u00b7 Wall/Roof Toggle",
-      "meta": "Live mesh visibility \u00b7 0 extra models",
-      "desc": "Slices open front wall + roof to inspect interior",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P06_cut_view_interior_slice.png"
+      "id": "P06_spinning_rotors",
+      "title": "P06 \u00b7 Spinning rotors",
+      "tag": "Applies to: Turbine vent \u00b7 Rooftop HVAC",
+      "meta": "scene.js \u00b7 loop()",
+      "desc": "Spin when the camera is above the roof. Paused with reduced motion.",
+      "render_path": "public/renders/procedural/P06_spinning_rotors.png"
     },
     {
-      "id": "P07_emt_conduit_system",
-      "title": "P07 \u00b7 Parametric EMT Conduit",
-      "tag": "Electrical \u00b7 Replaces Dec 4 #23",
-      "meta": "Dynamic tube routing \u00b7 0 .glb",
-      "desc": "Routes galvanized EMT + straps between J-Box, lights & panel",
-      "render_path": "/Users/juancrm/Downloads/Fetchly/CA/3d-modular-kit/renders/procedural/P07_emt_conduit_system.png"
+      "id": "P07_glass_treatment",
+      "title": "P07 \u00b7 Glass treatment",
+      "tag": "Applies to: All windows",
+      "meta": "scene.js \u00b7 paneFor()",
+      "desc": "Sliding and awning windows get one tinted pane; other glass is re-tinted so windows read clearly in renders.",
+      "render_path": "public/renders/procedural/P07_glass_treatment.png"
+    },
+    {
+      "id": "P08_see_inside_cutaway",
+      "title": "P08 \u00b7 See inside (cut-away)",
+      "tag": "Applies to: See inside button",
+      "meta": "scene.js \u00b7 cut()",
+      "desc": "Hides the front wall, roof and the parts on them to show the interior and floor.",
+      "render_path": "public/renders/procedural/P08_see_inside_cutaway.png"
+    },
+    {
+      "id": "P09_placement_clearance_rules",
+      "title": "P09 \u00b7 Placement & clearance rules",
+      "tag": "Applies to: Every placed part",
+      "meta": "app.js \u00b7 fits() \u00b7 placement.js",
+      "desc": "1 ft steps along the wall, 1 in vertical steps, default height per part, 0.21 m end and 0.12 m gap clearance. Overlaps are blocked.",
+      "render_path": "public/renders/procedural/P09_placement_clearance_rules.png"
+    },
+    {
+      "id": "P10_staging_light_shadows",
+      "title": "P10 \u00b7 Staging: light & shadows",
+      "tag": "Applies to: Whole scene",
+      "meta": "scene.js \u00b7 setup",
+      "desc": "Room environment light, soft sun shadows (2048 px), blurred contact shadow and neutral tone mapping.",
+      "render_path": "public/renders/procedural/P10_staging_light_shadows.png"
+    },
+    {
+      "id": "P11_quote_photos",
+      "title": "P11 \u00b7 Quote photos",
+      "tag": "Applies to: Review + quote",
+      "meta": "scene.js \u00b7 photos()",
+      "desc": "Renders Overview, Front, Back and Cargo doors (plus End, Roof, Interior if used) at 1440 \u00d7 935 with doors closed.",
+      "render_path": "public/renders/procedural/P11_quote_photos.png"
+    },
+    {
+      "id": "P12_2d_plan_measurements",
+      "title": "P12 \u00b7 2D plan & measurements",
+      "tag": "Applies to: 2D plan \u00b7 Measure",
+      "meta": "app.js \u00b7 showPlan() \u00b7 dimensions.js",
+      "desc": "Top-view SVG built from the same data. 3D dimensions are defined in model space and projected to the screen.",
+      "render_path": "public/renders/procedural/P12_2d_plan_measurements.png"
     }
   ]
 }
