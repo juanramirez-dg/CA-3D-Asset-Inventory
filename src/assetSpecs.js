@@ -457,19 +457,6 @@ export const MOD_SPECS = {
   },
 
   // ---- INTERIOR & SECURITY ----
-  '18_wall_shelving_rack': {
-    category: 'Interior & Security',
-    shortTitle: 'Heavy-Duty Wall Shelving',
-    mount: 'wall-int',
-    allowedSurfaces: ['back', 'front'],
-    defaultSurface: 'back',
-    width: 1.82,
-    height: 1.95,
-    defaultY: 0.135,
-    lockFloor: true,
-    depthOffset: 0.03,
-    clearanceType: 'light',
-  },
   '08_security_lockbox': {
     category: 'Interior & Security',
     shortTitle: 'Cargo Lockbox + Padlock',
@@ -567,7 +554,6 @@ export const TEST_PRESETS = {
       { assetId: '03_personnel_door_36in', surface: 'front', pos: 1.55, y: 0.135 },
       { assetId: '19_window_awning', surface: 'back', pos: -1.30, y: 1.12 },
       { assetId: '24_exhaust_fan_wall', surface: 'back', pos: 1.85, y: 1.88 },
-      { assetId: '18_wall_shelving_rack', surface: 'back', pos: 0.45, y: 0.135 },
       { assetId: '17_roof_skylight_panel', surface: 'roof', pos: -0.90, y: 0 },
       { assetId: '07_turbine_vent_12in', surface: 'roof', pos: 1.55, y: 0.06 },
       { assetId: '08_security_lockbox', surface: 'cargo', pos: 0.0, y: 1.08 },
@@ -597,7 +583,6 @@ export const TEST_PRESETS = {
       { assetId: '23_hvac_rooftop_pkg', surface: 'roof', pos: -3.20, y: 0 },
       { assetId: '17_roof_skylight_panel', surface: 'roof', pos: 0.40, y: 0 },
       { assetId: '07_turbine_vent_12in', surface: 'roof', pos: 3.60, y: 0.06 },
-      { assetId: '18_wall_shelving_rack', surface: 'back', pos: 1.40, y: 0.135 },
       { assetId: '12_breaker_panel_100a', surface: 'back', pos: -4.85, y: 1.42 },
       { assetId: '31_light_switch_wall', surface: 'back', pos: -4.25, y: 1.22 },
       { assetId: '30_duplex_outlet_gfci', surface: 'back', pos: -2.00, y: 0.48 },

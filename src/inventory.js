@@ -18,14 +18,14 @@ const fixed = (rows) =>
 
 export const HEADER = {
   title: 'Hybrid 3D Asset Inventory (Production Kit · Category Organized)',
-  pill: '38 / 38 COMPLETE · 510 KB TOTAL .GLB · 360 QA VERIFIED',
-  sub: 'Container Alliance Production Kit  ·  38 total entries  /  31 Fixed Draco .glb Assets (510.2 KB combined) + 7 Procedural Three.js Systems',
+  pill: '37 / 37 COMPLETE · 652 KB TOTAL .GLB · 360 QA VERIFIED',
+  sub: 'Container Alliance Production Kit  ·  37 total entries  /  30 Fixed Draco .glb Assets (651.9 KB combined) + 7 Procedural Three.js Systems',
   note: 'Organized by category for 1:1 parity with Dec 4 prototype (left). Every opening is double-sided/see-through for Cut View, every shell has 6 semantic walls, and all meshes are joined to 1 to 6 draw calls.',
 };
 
 export const GROUPS = [
   {
-    title: '01 · Base ISO Container Shells (4 Draco .glb · 120.8 KB · 6 Semantic Walls Each)',
+    title: '01 · Base ISO Container Shells (4 Draco .glb · 274.4 KB · 6 Semantic Walls Each)',
     note: "Dedicated 10', 20', 40' and 40' High Cube ISO shells with shared Shell_ExteriorPaint slot (P02 RAL) and separate walls/roof for Cut View (P06).",
     items: fixed([
       ['01', '20ft ISO Container Shell', '01_container_20ft', 'Base Shells · Replaces Dec 4 #01/#02', '6.11 x 2.45 x 2.59 m · 6 semantic walls + floor'],
@@ -35,7 +35,7 @@ export const GROUPS = [
     ]),
   },
   {
-    title: '02 · Doors (5 Draco .glb · 85.6 KB · Double-Sided Exterior + Interior)',
+    title: '02 · Doors (5 Draco .glb · 87.7 KB · Double-Sided Exterior + Interior)',
     note: 'Zero black interior slabs: every door is finished inside & out with interior levers, closers, barrel drums, or recessed pulls and hinged/sliding sub-nodes.',
     items: fixed([
       ['05', '36" Personnel Door', '03_personnel_door_36in', 'Doors · Replaces Dec 4 #03', 'Flush steel · double-sided + interior door closer'],
@@ -66,7 +66,7 @@ export const GROUPS = [
     ]),
   },
   {
-    title: '05 · Ventilation & Roof (4 Draco .glb · 67.7 KB · Open Interior + Hollow Skylight)',
+    title: '05 · Ventilation & Roof (4 Draco .glb · 67.2 KB · Open Interior + Hollow Skylight)',
     note: 'Open interior insect mesh on louvers, open collar + spider struts on Exhaust Fan, hollow skylight light well, and spinning turbine head.',
     items: fixed([
       ['18', '14" Louvered Vent', '06_louver_vent_14in', 'Ventilation · Replaces Dec 4 #14', 'Open double-sided louvers + interior insect mesh'],
@@ -88,13 +88,12 @@ export const GROUPS = [
     ]),
   },
   {
-    title: '07 · Interior & Security (4 Draco .glb · 55.1 KB)',
-    note: 'Heavy-duty shelving rack, welded steel cargo lockbox + brass padlock, window security grille, and rebuilt ruby strobe + curved Fresnel PIR kit.',
+    title: '07 · Security (3 Draco .glb · 41.6 KB)',
+    note: 'Welded steel cargo lockbox + brass padlock, window security grille, and rebuilt ruby strobe + curved Fresnel PIR kit.',
     items: fixed([
-      ['28', 'Heavy-Duty Wall Shelving', '18_wall_shelving_rack', 'Interior · CA Mod Sheet Catalog', '3-tier D-ring steel container shelving rack'],
-      ['29', 'Cargo Lockbox + Padlock', '08_security_lockbox', 'Security · Replaces Dec 4 #26 & #27', 'Welded steel shroud + brass padlock'],
-      ['30', 'Window Security Grille', '26_security_grille', 'Security · Replaces Dec 4 #28', 'Welded steel burglar bars + standoff brackets'],
-      ['31', 'Alarm & Motion Sensor', '27_alarm_motion_kit', 'Security · Replaces Dec 4 #29 & #30', 'Ruby strobe siren + curved Fresnel PIR + EMT'],
+      ['28', 'Cargo Lockbox + Padlock', '08_security_lockbox', 'Security · Replaces Dec 4 #26 & #27', 'Welded steel shroud + brass padlock'],
+      ['29', 'Window Security Grille', '26_security_grille', 'Security · Replaces Dec 4 #28', 'Welded steel burglar bars + standoff brackets'],
+      ['30', 'Alarm & Motion Sensor', '27_alarm_motion_kit', 'Security · Replaces Dec 4 #29 & #30', 'Ruby strobe siren + curved Fresnel PIR + EMT'],
     ]),
   },
   {
