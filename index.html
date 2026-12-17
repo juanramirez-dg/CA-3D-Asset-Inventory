@@ -163,6 +163,7 @@
       <div class="viewer-stage">
         <div class="viewer-canvas" id="viewer-canvas"></div>
         <img class="viewer-image" id="viewer-image" alt="" hidden />
+        <iframe class="viewer-demo" id="viewer-demo" title="Live example in the 3D Studio" hidden></iframe>
         <div class="stage-status" id="viewer-status" hidden></div>
 
         <div class="viewer-float-top">
@@ -194,6 +195,11 @@
           <button type="button" class="dock-btn" data-action="rotate" aria-pressed="false">Auto-Rotate</button>
           <button type="button" class="dock-btn" data-action="reset">Reset</button>
           <a class="dock-btn" data-action="download" download>.glb</a>
+        </div>
+        <div class="viewer-float-bottom" id="viewer-demo-controls" hidden>
+          <button type="button" class="dock-btn" data-action="demo-live" aria-pressed="true">Live example</button>
+          <button type="button" class="dock-btn" data-action="demo-shot" aria-pressed="false">Screenshot</button>
+          <a class="dock-btn" id="viewer-demo-open" target="_blank" rel="noopener">Open in Studio ↗</a>
         </div>
         <div class="viewer-hint">Drag to orbit · Scroll to zoom · ← / → keys for previous &amp; next</div>
       </div>

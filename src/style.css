@@ -967,6 +967,7 @@ button, input, select { font: inherit; }
 .viewer-canvas canvas { cursor: grab; }
 .viewer-canvas canvas:active { cursor: grabbing; }
 .viewer-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 76px 72px; }
+.viewer-demo { position: absolute; top: 84px; bottom: 76px; left: 72px; right: 72px; width: calc(100% - 144px); height: calc(100% - 160px); border: 1px solid var(--line); border-radius: 14px; background: #dcdad7; }
 
 .viewer-float-top {
   position: absolute;

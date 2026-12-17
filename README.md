@@ -21,6 +21,7 @@ public/models/containers/   01, 09, 10, 11 shells
 public/models/mods/         02–31 add-ons
 public/renders/             studio PNGs (cards) + procedural/P01–P12 (captures from the live web, via Figma)
 public/draco/               Draco WASM decoder
+public/editable/            copy of the 15 Dec 3D Studio (CA-Web-Editable-Cargo/dist) + demo.js
 src/catalog_full.json       copy of 3d-modular-kit/catalog_full.json (faces, KB)
 src/inventory.js            card copy, matches the Figma inventory board
 src/viewer.js               Three.js studio viewer + runtime hooks
@@ -30,3 +31,8 @@ Runtime hooks: pivot nodes `rotor` spin on 23 (Y), 24 (Z) and 21 (Z); `turbine_h
 (`PBR_LED_Lens` emissive 0 → 2.4).
 
 To update models, re-copy from the latest build's `dist/glb` (15 Dec: `CA-Web-Editable-Cargo/dist/glb`).
+
+Procedural cards (P01–P12) open a live example: the 3D Studio in `public/editable/` loaded with `?demo=P05`.
+`editable/demo.js` sets up the state for each system and keeps it moving (open/close, paint, floors, orbit) until the user
+interacts. It also adds `orbit()` at the end of `editable/scene.js`. The "Screenshot" button shows the PNG instead.
+When the studio is updated, re-copy its `dist/` over `public/editable/` and re-apply those two additions.

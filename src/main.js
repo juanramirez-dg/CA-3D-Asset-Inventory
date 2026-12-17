@@ -736,11 +736,39 @@ const stage = document.getElementById('viewer-canvas');
 const image = document.getElementById('viewer-image');
 const status = document.getElementById('viewer-status');
 const viewerControls = document.getElementById('viewer-controls');
+const demoFrame = document.getElementById('viewer-demo');
+const demoControls = document.getElementById('viewer-demo-controls');
+const demoOpen = document.getElementById('viewer-demo-open');
+const STUDIO_URL = `${import.meta.env.BASE_URL}editable/index.html`;
+let demoLive = true;
+
+// Procedural systems open a live example: the 3D Studio in demo mode (editable/demo.js).
+function showProcedural(item) {
+  demoControls.hidden = false;
+  demoFrame.hidden = !demoLive;
+  image.hidden = demoLive;
+  vbtn('demo-live').setAttribute('aria-pressed', String(demoLive));
+  vbtn('demo-shot').setAttribute('aria-pressed', String(!demoLive));
+  const src = `${STUDIO_URL}?demo=${item.num}`;
+  demoOpen.href = src;
+  if (!demoLive) return unloadDemo();
+  if (demoFrame.dataset.src !== src) {
+    demoFrame.dataset.src = src;
+    demoFrame.src = src;
+  }
+}
+
+function unloadDemo() {
+  if (!demoFrame.dataset.src) return;
+  demoFrame.dataset.src = '';
+  demoFrame.src = 'about:blank';
+}
 const viewerIndexEl = document.getElementById('viewer-index');
 const vbtn = (a) => dialog.querySelector(`[data-action="${a}"]`);
 
 let viewer = null;
 let currentViewerId = null;
+dialog.addEventListener('close', unloadDemo);
 
 function setViewerStatus(text) {
   status.hidden = !text;
@@ -788,6 +816,9 @@ async function openSoloViewer(id) {
   stage.hidden = procedural;
   image.hidden = !procedural;
   viewerControls.hidden = procedural;
+  demoControls.hidden = !procedural;
+  demoFrame.hidden = !procedural;
+  if (!procedural) unloadDemo();
   vbtn('test-sandbox').hidden = !canTest;
   vbtn('test-sandbox').textContent = SHELL_SPECS[id] ? 'Use Shell in Tester →' : 'Test on Container →';
 
@@ -797,6 +828,7 @@ async function openSoloViewer(id) {
     image.src = renderUrl(id, true);
     image.alt = item.title;
     setViewerStatus('');
+    showProcedural(item);
     return;
   }
 
@@ -841,6 +873,10 @@ dialog.addEventListener('click', (e) => {
   if (action === 'prev') return stepViewer(-1);
   if (action === 'next') return stepViewer(1);
   if (action === 'test-sandbox' && currentViewerId) return sendAssetToTester(currentViewerId);
+  if (action === 'demo-live' || action === 'demo-shot') {
+    demoLive = action === 'demo-live';
+    return showProcedural(itemsById.get(currentViewerId));
+  }
   if (!viewer) return;
   if (action === 'rotate') viewer.controls.autoRotate = !viewer.controls.autoRotate;
   if (action === 'reset') viewer.resetView();
